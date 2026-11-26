@@ -70,4 +70,24 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
   <form method="post" action="index.php" novalidate>
     <label for="name">Name</label>
-    <input type="text" id="name" name="name"
+    <input type="text" id="name" name="name" value="<?= e($values['name']) ?>">
+    <?php if (isset($errors['name'])): ?>
+      <div class="error"><?= e($errors['name']) ?></div>
+    <?php endif; ?>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="<?= e($values['email']) ?>">
+    <?php if (isset($errors['email'])): ?>
+      <div class="error"><?= e($errors['email']) ?></div>
+    <?php endif; ?>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message"><?= e($values['message']) ?></textarea>
+    <?php if (isset($errors['message'])): ?>
+      <div class="error"><?= e($errors['message']) ?></div>
+    <?php endif; ?>
+
+    <button type="submit">Send</button>
+  </form>
+</body>
+</html>
